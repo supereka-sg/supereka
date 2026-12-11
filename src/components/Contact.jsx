@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import { trackEvent } from "../utils/analytics";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
@@ -37,7 +38,7 @@ const Contact = () => {
           from_name: form.name,
           to_name: "Supereka",
           from_email: form.email,
-          to_email: "admin@su", // Change the email that the email goes to here!
+          to_email: "admin@supereka-sg.com",
           message: form.message,
         },
         "NBiRyZckHfolab85A"
@@ -45,6 +46,10 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
+          trackEvent("generate_lead", {
+            method: "contact_form",
+            page_path: window.location.pathname,
+          });
           alert("Thank you! I will get back to you, as soon as possible");
 
           setForm({

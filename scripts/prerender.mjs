@@ -13,6 +13,13 @@ const { render, getRouteMeta, indexablePaths, buildLlmsTxt } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
+const { SITE } = await import(
+  pathToFileURL(path.join(root, "src/constants/site.js")).href
+);
+const { analyticsTags } = await import(
+  pathToFileURL(path.join(root, "scripts/analytics-tags.mjs")).href
+);
+
 const SITE_URL = "https://supereka-sg.com";
 const template = await fs.readFile(path.join(dist, "index.html"), "utf8");
 
@@ -45,6 +52,7 @@ const headTags = (meta) => {
       (d) =>
         `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`
     ),
+    ...analyticsTags(SITE.analytics),
   ];
   return tags.join("\n    ");
 };

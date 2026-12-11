@@ -26,6 +26,11 @@ const About = () => {
         Qualified Person (QP) endorsement, project management and due
         diligence. <br></br>
         <br></br>
+        SUPEREKA is led by its founder, {SITE.founder.name}, who previously
+        worked on building services at{" "}
+        {SITE.founder.previousFirms.join(" and ")}, and brings that
+        large-firm experience to every project. <br></br>
+        <br></br>
         Our work spans {stats.totalProjects}+ projects: {stats.fnbOutlets}{" "}
         outlets for a leading premium tea brand, {stats.centralKitchens} central kitchens, HDB
         neighbourhood upgrading, places of worship, commercial buildings and

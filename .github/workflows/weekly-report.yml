@@ -1,0 +1,40 @@
+name: Weekly website report
+
+# Every Monday at 08:47 Singapore time (00:47 UTC). Also runs on demand from
+# the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "47 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build report
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GSC_SITE: ${{ vars.GSC_SITE || 'sc-domain:supereka-sg.com' }}
+        run: node scripts/weekly-report.mjs report.md
+
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create weekly-report --color 0E8A16 \
+            --description "Automated weekly website report" 2>/dev/null || true
+          gh issue create \
+            --title "Website report: week to $(date -u -d '3 days ago' +%Y-%m-%d)" \
+            --label weekly-report \
+            --body-file report.md
