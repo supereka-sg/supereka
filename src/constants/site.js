@@ -26,6 +26,14 @@ export const SITE = {
   // such as a Malaysian interior design studio also called Supereka.
   disambiguatingDescription:
     "SUPEREKA LLP (UEN T18LL1787A) is a Singapore building services (M&E) engineering consultancy at the National Design Centre. It is not affiliated with other businesses named Supereka or Reka.",
+  // Analytics IDs. Both are public values that appear in the page source.
+  // Leave a value empty to leave that tool off the site.
+  analytics: {
+    // Google Analytics 4 measurement ID, for example "G-XXXXXXXXXX".
+    ga4MeasurementId: "",
+    // Microsoft Clarity project ID (heatmaps and session replays).
+    clarityProjectId: "",
+  },
   tagline: "Building services consultancy in Singapore",
   description:
     "SUPEREKA is a Singapore building services consultancy, founded in 2018, providing air-conditioning and mechanical ventilation (ACMV), electrical, fire protection, Qualified Person (QP) endorsement, project management and due diligence services, in Singapore and overseas.",
