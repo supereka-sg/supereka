@@ -26,6 +26,17 @@ export const SITE = {
   // such as a Malaysian interior design studio also called Supereka.
   disambiguatingDescription:
     "SUPEREKA LLP (UEN T18LL1787A) is a Singapore building services (M&E) engineering consultancy at the National Design Centre. It is not affiliated with other businesses named Supereka or Reka.",
+  // The founder, shown in the About section and published in the structured
+  // data, so search and AI tools can link the firm's work to a named,
+  // experienced engineer. Confirm the wording with the founder before deploy.
+  // TODO: add the title, professional registrations (PE, QP, LEW),
+  // years of experience and LinkedIn URL.
+  founder: {
+    name: "Rohaida Ahmad",
+    role: "Founder and principal consultant",
+    previousFirms: ["WSP (formerly Parsons Brinckerhoff)", "Meinhardt"],
+    linkedIn: "",
+  },
   // Analytics IDs. Both are public values that appear in the page source.
   // Leave a value empty to leave that tool off the site.
   analytics: {

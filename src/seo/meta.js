@@ -24,6 +24,13 @@ const organization = () => ({
   description: SITE.description,
   disambiguatingDescription: SITE.disambiguatingDescription,
   foundingDate: String(SITE.foundingYear),
+  founder: {
+    "@type": "Person",
+    name: SITE.founder.name,
+    jobTitle: SITE.founder.role,
+    description: `Previously worked on building services at ${SITE.founder.previousFirms.join(" and ")}.`,
+    ...(SITE.founder.linkedIn && { sameAs: [SITE.founder.linkedIn] }),
+  },
   email: SITE.email,
   telephone: SITE.phone,
   address: {
@@ -194,6 +201,8 @@ export const buildLlmsTxt = () => `# ${SITE.name}
 ${SITE.name} is a building services (M&E) consultancy based in Singapore, founded in ${SITE.foundingYear} by architects and mechanical and electrical engineers. It serves building owners, developers, builders and homeowners.
 
 ${SITE.disambiguatingDescription}
+
+Founder: ${SITE.founder.name}, ${SITE.founder.role.toLowerCase()}. Previously worked on building services at ${SITE.founder.previousFirms.join(" and ")}.
 
 Legal name: ${SITE.legalName} (UEN ${SITE.uen})
 Contact: ${SITE.email} | ${SITE.phone}
