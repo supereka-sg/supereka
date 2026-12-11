@@ -32,7 +32,7 @@ export const SITE = {
   // TODO: add the title, professional registrations (PE, QP, LEW),
   // years of experience and LinkedIn URL.
   founder: {
-    name: "Rohaida Ahmad",
+    name: "Rohaidah Ahmad",
     role: "Founder and principal consultant",
     previousFirms: ["WSP (formerly Parsons Brinckerhoff)", "Meinhardt"],
     linkedIn: "",
